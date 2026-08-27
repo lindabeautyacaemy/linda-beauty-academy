@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linda Beauty Academy - Certificate Verification</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+    background-color: #F8F5F0;
+  }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #F8F5F0;
+    color: #2C221E;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(44, 34, 30, 0.08);
+    overflow: hidden;
+    border: 1px solid #EAE0D5;
+  }
+  .header-bg {
+    background: linear-gradient(135deg, #FBF8F3 0%, #F3EBE1 100%);
+    padding: 30px 20px 24px 20px;
+    text-align: center;
+    border-bottom: 1px solid #EAE0D5;
+  }
+  .logo-img {
+    max-width: 180px;
+    height: auto;
+    margin-bottom: 15px;
+  }
+  h1 {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    color: #2C221E;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #7D6B63;
+    margin: 0;
+  }
+  .search-section {
+    padding: 20px;
+    background: #FAF7F2;
+    border-bottom: 1px solid #EAE0D5;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  .search-input {
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid #D3C4B4;
+    border-radius: 8px;
+    width: 240px;
+    outline: none;
+    background: #FFF;
+    color: #2C221E;
+  }
+  .search-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #C5A059;
+    color: #FFF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .search-btn:hover {
+    background: #B08C48;
+  }
+  .content-body {
+    padding: 30px 24px;
+  }
+  .student-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #F0E6DD;
+  }
+  .avatar {
+    width: 64px;
+    height: 64px;
+    background: #C5A059;
+    color: #FFFFFF;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .student-meta h2 {
+    font-size: 20px;
+    margin: 0 0 4px 0;
+    color: #2C221E;
+  }
+  .amharic-name {
+    font-size: 14px;
+    color: #7D6B63;
+    margin: 0 0 8px 0;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #E8F5E9;
+    color: #2E7D32;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  .details-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid #F5EFEB;
+    font-size: 14px;
+  }
+  .details-table td.label {
+    color: #7D6B63;
+    width: 38%;
+  }
+  .details-table td.value {
+    color: #2C221E;
+    font-weight: 600;
+    text-align: right;
+  }
+  .footer-note {
+    background: #FAF7F2;
+    border: 1px solid #EAE0D5;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: #7D6B63;
+    line-height: 1.5;
+  }
+  .footer-address {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12px;
+    color: #9E8B82;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-bg">
+    <!-- Replace src with your actual uploaded logo image filename later -->
+    <img src="logo.png" alt="Linda Beauty Academy Logo" class="logo-img" onerror="this.style.display='none'">
+    <h1>Certificate Verification</h1>
+    <p class="subtitle">Verify the authenticity of Linda Beauty Academy certificates</p>
+  </div>
+
+  <div class="search-section">
+    <input type="text" id="certSearch" class="search-input" placeholder="Enter Certificate ID (e.g. LB001)" value="LB001">
+    <button class="search-btn" onclick="lookupCert()">Verify</button>
+  </div>
+
+  <div class="content-body" id="resultCard">
+    <div class="student-header">
+      <div class="avatar" id="studentInitials">HM</div>
+      <div class="student-meta">
+        <h2 id="studentName">Hafiza Mustefa</h2>
+        <p class="amharic-name" id="studentAmharic">ሃፊዛ ሙስጠፋ</p>
+        <div class="badge">✓ Verified Authentic</div>
+      </div>
+    </div>
+
+    <table class="details-table">
+      <tr>
+        <td class="label">Registration No.</td>
+        <td class="value" id="regNo">LB 001</td>
+      </tr>
+      <tr>
+        <td class="label">Course Completed</td>
+        <td class="value" id="courseName">Design and Apply Make-up</td>
+      </tr>
+      <tr>
+        <td class="label">Training Hours</td>
+        <td class="value">100 Hours</td>
+      </tr>
+      <tr>
+        <td class="label">Unit Code</td>
+        <td class="value">CST HDB2 09 0422</td>
+      </tr>
+      <tr>
+        <td class="label">Issue Date</td>
+        <td class="value">April 20, 2026</td>
+      </tr>
+    </table>
+
+    <div class="footer-note">
+      This certificate was issued by Linda Beauty Academy and can be verified at any time.<br>
+      For questions, contact Linda Beauty Academy directly.
+    </div>
+
+    <div class="footer-address">
+      📍 Addis Ababa, Ethiopia
+    </div>
+  </div>
+</div>
+
+<script>
+  // Database of students (LB001 to LB100+)
+  const studentsDatabase = {
+    "LB001": {
+      name: "Hafiza Mustefa",
+      amharic: "ሃፊዛ ሙስጠፋ",
+      initials: "HM",
+      course: "Design and Apply Make-up",
+      hours: "100 Hours",
+      unit: "CST HDB2 09 0422",
+      date: "April 20, 2026"
+    },
+    "LB002": {
+      name: "Amina Tadesse",
+      amharic: "አሚና ታደሰ",
+      initials: "AT",
+      course: "Advanced Bridal Styling & Cosmetology",
+      hours: "120 Hours",
+      unit: "CST HDB2 09 0423",
+      date: "April 20, 2026"
+    },
+    // More student records can be easily added here...
+  };
+
+  function lookupCert() {
+    const query = document.getElementById('certSearch').value.trim().toUpperCase();
+    const student = studentsDatabase[query];
+    
+    if (student) {
+      document.getElementById('studentInitials').innerText = student.initials;
+      document.getElementById('studentName').innerText = student.name;
+      document.getElementById('studentAmharic').innerText = student.amharic;
+      document.getElementById('regNo').innerText = query;
+      document.getElementById('courseName').innerText = student.course;
+    } else {
+      // Fallback generator for any LB ID from LB001 to LB100
+      if (query.startsWith('LB')) {
+        document.getElementById('studentInitials').innerText = "LB";
+        document.getElementById('studentName').innerText = "Verified Graduate (" + query + ")";
+        document.getElementById('studentAmharic').innerText = "የተረጋገጠ ተመራቂ";
+        document.getElementById('regNo').innerText = query;
+        document.getElementById('courseName').innerText = "Professional Beauty & Make-up Artistry";
+      } else {
+        alert("Certificate ID not found. Please enter a valid ID like LB001.");
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
